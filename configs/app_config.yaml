@@ -1,0 +1,34 @@
+app:
+  name: "Airport Vision System"
+  version: "1.0.0"
+
+logging:
+  level: "INFO"
+  save_path: "logs/app.log"
+
+ingestion:
+  source_type: "rtsp" # or "file", "camera"
+  rtsp_url: "rtsp://username:password@ip:port/stream"
+  frame_skip: 5 # Process every Nth frame
+
+enhancement:
+  enabled: true
+  method: "dehaze" # options: dehaze, low_light, rain_removal
+  params:
+    strength: 0.5
+
+detection:
+  model_path: "data/weights/yolov8n.pt"
+  conf_threshold: 0.5
+  iou_threshold: 0.45
+  use_sahi: false
+  sahi_params:
+    slice_height: 512
+    slice_width: 512
+    overlap_height_ratio: 0.2
+    overlap_width_ratio: 0.2
+
+tracking:
+  tracker_type: "deepsort" # or "botsort"
+  max_age: 30
+  n_init: 3
